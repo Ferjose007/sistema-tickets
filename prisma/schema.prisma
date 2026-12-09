@@ -1,0 +1,283 @@
+// Esquema de datos del Sistema de Gestión de Tickets – Euroamerican College
+// Basado en la sección 6 de CONTEXTO_PROYECTO_TICKETS.md
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Rol {
+  DOCENTE
+  TECNICO_N1
+  TECNICO_N2
+  JEFE_TI
+}
+
+enum NivelEducativo {
+  EARLY_YEARS
+  PRIMARIA
+  SECUNDARIA
+  IB
+}
+
+enum TipoTicket {
+  INCIDENTE
+  SOLICITUD
+}
+
+enum Impacto {
+  ALTO
+  MEDIO
+  BAJO
+}
+
+enum Urgencia {
+  ALTA
+  MEDIA
+  BAJA
+}
+
+enum Prioridad {
+  P1
+  P2
+  P3
+  P4
+}
+
+enum EstadoTicket {
+  NUEVO
+  ASIGNADO
+  EN_PROCESO
+  EN_ESPERA
+  ESCALADO_N2
+  RESUELTO
+  REABIERTO
+  CERRADO
+  CANCELADO
+}
+
+enum NivelSoporte {
+  N1
+  N2
+}
+
+enum EstadoProblema {
+  ABIERTO
+  EN_ANALISIS
+  RESUELTO
+}
+
+model Usuario {
+  id           String          @id @default(cuid())
+  nombre       String
+  email        String          @unique
+  passwordHash String          @map("password_hash")
+  rol          Rol             @default(DOCENTE)
+  nivel        NivelEducativo?
+  activo       Boolean         @default(true)
+  creadoEn     DateTime        @default(now()) @map("creado_en")
+
+  ticketsSolicitados Ticket[]               @relation("Solicitante")
+  ticketsAsignados   Ticket[]               @relation("Tecnico")
+  comentarios        Comentario[]
+  adjuntos           Adjunto[]
+  historial          HistorialTicket[]
+  articulos          ArticuloConocimiento[]
+  problemas          Problema[]
+  notificaciones     Notificacion[]
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  id          String  @id @default(cuid())
+  nombre      String  @unique
+  descripcion String?
+  activa      Boolean @default(true)
+
+  servicios ServicioCatalogo[]
+  tickets   Ticket[]
+  articulos ArticuloConocimiento[]
+
+  @@map("categorias")
+}
+
+model ServicioCatalogo {
+  id          String  @id @default(cuid())
+  nombre      String  @unique
+  descripcion String?
+  categoriaId String  @map("categoria_id")
+  activo      Boolean @default(true)
+
+  categoria Categoria @relation(fields: [categoriaId], references: [id])
+  tickets   Ticket[]
+
+  @@map("servicios_catalogo")
+}
+
+model SLA {
+  id                String    @id @default(cuid())
+  prioridad         Prioridad @unique
+  minutosRespuesta  Int       @map("minutos_respuesta")
+  minutosSolucion   Int       @map("minutos_solucion")
+  soloHorarioHabil  Boolean   @default(true) @map("solo_horario_habil")
+
+  @@map("slas")
+}
+
+model Ticket {
+  id                    String       @id @default(cuid())
+  codigo                String       @unique
+  tipo                  TipoTicket
+  titulo                String
+  descripcion           String
+  categoriaId           String       @map("categoria_id")
+  servicioId            String?      @map("servicio_id")
+  aulaUbicacion         String?      @map("aula_ubicacion")
+  impacto               Impacto      @default(BAJO)
+  urgencia              Urgencia
+  prioridad             Prioridad
+  estado                EstadoTicket @default(NUEVO)
+  solicitanteId         String       @map("solicitante_id")
+  tecnicoId             String?      @map("tecnico_id")
+  nivelSoporte          NivelSoporte @default(N1) @map("nivel_soporte")
+  problemaId            String?      @map("problema_id")
+  venceRespuestaEn      DateTime?    @map("vence_respuesta_en")
+  venceSolucionEn       DateTime?    @map("vence_solucion_en")
+  primeraRespuestaEn    DateTime?    @map("primera_respuesta_en")
+  resueltoEn            DateTime?    @map("resuelto_en")
+  cerradoEn             DateTime?    @map("cerrado_en")
+  enEsperaDesde         DateTime?    @map("en_espera_desde")
+  minutosEnEspera       Int          @default(0) @map("minutos_en_espera")
+  fueEscalado           Boolean      @default(false) @map("fue_escalado")
+  solucion              String?
+  calificacion          Int?
+  comentarioCalificacion String?     @map("comentario_calificacion")
+  creadoEn              DateTime     @default(now()) @map("creado_en")
+  actualizadoEn         DateTime     @updatedAt @map("actualizado_en")
+
+  categoria   Categoria         @relation(fields: [categoriaId], references: [id])
+  servicio    ServicioCatalogo? @relation(fields: [servicioId], references: [id])
+  solicitante Usuario           @relation("Solicitante", fields: [solicitanteId], references: [id])
+  tecnico     Usuario?          @relation("Tecnico", fields: [tecnicoId], references: [id])
+  problema    Problema?         @relation(fields: [problemaId], references: [id])
+
+  comentarios    Comentario[]
+  adjuntos       Adjunto[]
+  historial      HistorialTicket[]
+  notificaciones Notificacion[]
+
+  @@index([estado])
+  @@index([prioridad, venceSolucionEn])
+  @@index([solicitanteId])
+  @@index([tecnicoId])
+  @@index([categoriaId])
+  @@map("tickets")
+}
+
+// Correlativo anual para el código TK-AAAA-NNNNN (sección 5.6)
+model CorrelativoTicket {
+  anio   Int @id
+  ultimo Int @default(0)
+
+  @@map("correlativos_ticket")
+}
+
+model Comentario {
+  id        String   @id @default(cuid())
+  ticketId  String   @map("ticket_id")
+  autorId   String   @map("autor_id")
+  texto     String
+  esInterno Boolean  @default(false) @map("es_interno") // solo lo ven los técnicos
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  ticket Ticket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  autor  Usuario @relation(fields: [autorId], references: [id])
+
+  @@index([ticketId])
+  @@map("comentarios")
+}
+
+model Adjunto {
+  id            String   @id @default(cuid())
+  ticketId      String   @map("ticket_id")
+  nombreArchivo String   @map("nombre_archivo")
+  ruta          String
+  tipoMime      String   @map("tipo_mime")
+  tamano        Int
+  subidoPorId   String   @map("subido_por")
+  creadoEn      DateTime @default(now()) @map("creado_en")
+
+  ticket    Ticket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  subidoPor Usuario @relation(fields: [subidoPorId], references: [id])
+
+  @@index([ticketId])
+  @@map("adjuntos")
+}
+
+model HistorialTicket {
+  id            String   @id @default(cuid())
+  ticketId      String   @map("ticket_id")
+  usuarioId     String?  @map("usuario_id") // null: cambio automático del sistema
+  campo         String
+  valorAnterior String?  @map("valor_anterior")
+  valorNuevo    String?  @map("valor_nuevo")
+  detalle       String?
+  creadoEn      DateTime @default(now()) @map("creado_en")
+
+  ticket  Ticket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  usuario Usuario? @relation(fields: [usuarioId], references: [id])
+
+  @@index([ticketId])
+  @@map("historial_ticket")
+}
+
+model ArticuloConocimiento {
+  id          String   @id @default(cuid())
+  titulo      String
+  contenido   String
+  categoriaId String   @map("categoria_id")
+  autorId     String   @map("autor_id")
+  publicado   Boolean  @default(false)
+  vistas      Int      @default(0)
+  creadoEn    DateTime @default(now()) @map("creado_en")
+
+  categoria Categoria @relation(fields: [categoriaId], references: [id])
+  autor     Usuario   @relation(fields: [autorId], references: [id])
+
+  @@map("articulos_conocimiento")
+}
+
+model Problema {
+  id          String         @id @default(cuid())
+  titulo      String
+  descripcion String
+  causaRaiz   String?        @map("causa_raiz")
+  estado      EstadoProblema @default(ABIERTO)
+  creadoPorId String         @map("creado_por")
+  creadoEn    DateTime       @default(now()) @map("creado_en")
+
+  creadoPor Usuario  @relation(fields: [creadoPorId], references: [id])
+  tickets   Ticket[]
+
+  @@map("problemas")
+}
+
+model Notificacion {
+  id        String   @id @default(cuid())
+  usuarioId String   @map("usuario_id")
+  ticketId  String?  @map("ticket_id")
+  mensaje   String
+  leida     Boolean  @default(false)
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  ticket  Ticket? @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, leida])
+  @@map("notificaciones")
+}
