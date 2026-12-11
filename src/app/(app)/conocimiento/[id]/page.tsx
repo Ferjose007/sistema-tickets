@@ -28,7 +28,7 @@ export default async function PaginaArticulo({ params, searchParams }: PageProps
       {guardado && <Alert><AlertDescription>Artículo guardado{a.publicado ? " y publicado." : " como borrador; los docentes todavía no lo ven."}</AlertDescription></Alert>}
       <div className="grid gap-2">
         <p className="text-sm text-muted-foreground">{a.categoria.nombre}</p>
-        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold">{a.titulo}{!a.publicado && <Badge variant="outline">Borrador</Badge>}</h1>
+        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold md:text-3xl">{a.titulo}{!a.publicado && <Badge variant="outline">Borrador</Badge>}</h1>
         <p className="text-xs text-muted-foreground">Por {a.autor.nombre} · {formatearFecha(a.creadoEn)} · {a.vistas} consultas</p>
       </div>
       <Card><CardContent className="whitespace-pre-wrap leading-relaxed">{a.contenido}</CardContent></Card>

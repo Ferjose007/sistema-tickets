@@ -27,7 +27,7 @@ export default async function PaginaConocimiento({ searchParams }: PageProps<"/c
     <div className="grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Base de conocimiento</h1>
+          <h1 className="text-2xl font-bold md:text-3xl">Base de conocimiento</h1>
           <p className="text-muted-foreground">Soluciones a los problemas más frecuentes. Revisa aquí antes de reportar un incidente.</p>
         </div>
         {tecnico && <Link href="/conocimiento/nuevo" className={buttonVariants()}>Nuevo artículo</Link>}
@@ -45,14 +45,14 @@ export default async function PaginaConocimiento({ searchParams }: PageProps<"/c
       <nav aria-label="Categorías" className="flex flex-wrap gap-2">
         {[{ id: "", nombre: "Todas" }, ...categorias].map((c) => (
           <Link key={c.id} href={enlace(c.id)} aria-current={c.id === categoriaId ? "page" : undefined}
-            className={cn("rounded-full border px-3 py-1 text-sm", c.id === categoriaId ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted")}>
+            className={cn("rounded-full border px-3.5 py-1.5 text-sm font-medium", c.id === categoriaId ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary/40 hover:text-primary")}>
             {c.nombre}
           </Link>
         ))}
       </nav>
 
       {articulos.length === 0 ? (
-        <div className="rounded-xl border bg-background p-8 text-center">
+        <div className="rounded-2xl border border-dashed bg-card p-10 text-center">
           <p className="text-muted-foreground">{q ? `No encontramos artículos sobre «${q}».` : "Todavía no hay artículos en esta categoría."}</p>
           {usuario.rol === "DOCENTE" && <Link href="/tickets/nuevo" className={cn(buttonVariants({ variant: "outline" }), "mt-4")}>Reportar un incidente</Link>}
         </div>
@@ -60,7 +60,7 @@ export default async function PaginaConocimiento({ searchParams }: PageProps<"/c
         <ul className="grid gap-3">
           {articulos.map((a) => (
             <li key={a.id}>
-              <Link href={`/conocimiento/${a.id}`} className="grid gap-1 rounded-xl border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-muted/30">
+              <Link href={`/conocimiento/${a.id}`} className="grid gap-1 rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)] p-4 transition-colors hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{a.titulo}</span>
                   {!a.publicado && <Badge variant="outline">Borrador</Badge>}

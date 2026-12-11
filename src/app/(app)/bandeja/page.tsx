@@ -51,7 +51,7 @@ export default async function PaginaBandeja({ searchParams }: PageProps<"/bandej
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Bandeja de tickets</h1>
+        <h1 className="text-2xl font-bold md:text-3xl">Bandeja de tickets</h1>
         <p className="text-muted-foreground">
           Ordenada por prioridad y por el vencimiento más próximo.
           {usuario.rol === "TECNICO_N2" && " Ves los tickets escalados a N2 y los que tienes asignados."}
@@ -71,7 +71,7 @@ export default async function PaginaBandeja({ searchParams }: PageProps<"/bandej
       )}
 
       {/* Filtros: formulario GET, funciona sin JavaScript y deja la URL compartible */}
-      <form method="get" className="grid gap-3 rounded-xl border bg-background p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end">
+      <form method="get" className="grid gap-3 rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)] p-4 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1fr_auto] xl:items-end">
         <label className="grid gap-1 text-sm">
           <span className="text-muted-foreground">Buscar</span>
           <Input name="q" defaultValue={filtros.q} placeholder="Código o título" />
@@ -109,15 +109,15 @@ export default async function PaginaBandeja({ searchParams }: PageProps<"/bandej
       <p className="text-sm text-muted-foreground">{total} {total === 1 ? "ticket" : "tickets"}</p>
 
       {tickets.length === 0 ? (
-        <div className="rounded-xl border bg-background p-8 text-center">
+        <div className="rounded-2xl border border-dashed bg-card p-10 text-center">
           <p className="font-medium">No hay tickets con estos filtros</p>
         </div>
       ) : (
         <>
           {/* Escritorio: tabla */}
-          <div className="hidden overflow-hidden rounded-xl border bg-background md:block">
+          <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)] xl:block">
             <table className="w-full text-sm">
-              <thead className="bg-muted/60 text-left text-xs text-muted-foreground">
+              <thead className="bg-muted/70 text-left text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                 <tr>
                   <th className="px-3 py-2 font-medium">Prioridad</th>
                   <th className="px-3 py-2 font-medium">Ticket</th>
@@ -154,15 +154,15 @@ export default async function PaginaBandeja({ searchParams }: PageProps<"/bandej
           </div>
 
           {/* Celular: tarjetas */}
-          <ul className="grid gap-2 md:hidden">
+          <ul className="grid gap-3 md:grid-cols-2 xl:hidden">
             {tickets.map((t) => (
-              <li key={t.id} className="grid gap-2 rounded-xl border bg-background p-4">
+              <li key={t.id} className="grid gap-2 rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)] p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <InsigniaPrioridad prioridad={t.prioridad} />
                   <InsigniaEstado estado={t.estado} />
                   <Semaforo valor={t.semaforo} />
                 </div>
-                <Link href={`/tickets/${t.codigo}`} className="font-medium">{t.titulo}</Link>
+                <Link href={`/tickets/${t.codigo}`} className="font-semibold hover:text-primary">{t.titulo}</Link>
                 <p className="text-xs text-muted-foreground">
                   <span className="font-mono">{t.codigo}</span> · {t.categoria.nombre} · {t.aulaUbicacion ?? "—"}
                 </p>

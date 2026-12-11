@@ -19,7 +19,7 @@ export default async function PaginaNotificaciones({ searchParams }: PageProps<"
     <div className="grid max-w-3xl gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Notificaciones</h1>
+          <h1 className="text-2xl font-bold md:text-3xl">Notificaciones</h1>
           <p className="text-muted-foreground">Los cambios en tus tickets. Los más importantes también te llegan por correo.</p>
         </div>
         {hayNoLeidas && (
@@ -30,9 +30,9 @@ export default async function PaginaNotificaciones({ searchParams }: PageProps<"
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-xl border bg-background p-8 text-center text-muted-foreground">No tienes notificaciones.</p>
+        <p className="rounded-2xl border border-dashed bg-card p-10 text-center text-muted-foreground">No tienes notificaciones.</p>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-background">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)]">
           {items.map((n) => (
             <li key={n.id}>
               <a

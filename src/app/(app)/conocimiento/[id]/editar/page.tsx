@@ -17,7 +17,7 @@ export default async function PaginaEditar({ params }: PageProps<"/conocimiento/
   return (
     <div className="grid max-w-3xl gap-6">
       <Link href={`/conocimiento/${id}`} className="text-sm text-muted-foreground hover:text-foreground">← Volver al artículo</Link>
-      <h1 className="text-2xl font-semibold">Editar artículo</h1>
+      <h1 className="text-2xl font-bold md:text-3xl">Editar artículo</h1>
       <FormularioArticulo id={a.id} categorias={categorias} inicial={a} />
     </div>
   );

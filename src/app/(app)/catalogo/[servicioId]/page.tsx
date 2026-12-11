@@ -25,7 +25,7 @@ export default async function PaginaSolicitud({ params }: PageProps<"/catalogo/[
         </span>
         <div>
           <p className="text-xs text-muted-foreground">Solicitud · {servicio.categoria.nombre}</p>
-          <h1 className="text-2xl font-semibold">{servicio.nombre}</h1>
+          <h1 className="text-2xl font-bold md:text-3xl">{servicio.nombre}</h1>
           {servicio.descripcion && <p className="text-muted-foreground">{servicio.descripcion}</p>}
         </div>
       </div>

@@ -54,12 +54,12 @@ export default async function PaginaPanel({ searchParams }: PageProps<"/panel">)
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Indicadores</h1>
+        <h1 className="text-2xl font-bold md:text-3xl">Indicadores</h1>
         <p className="text-muted-foreground">Tickets creados entre el {rango.desdeTexto.split("-").reverse().join("/")} y el {rango.hastaTexto.split("-").reverse().join("/")}.</p>
       </div>
 
       {/* Filtro de fechas: una fila arriba de todo */}
-      <form className="flex flex-wrap items-end gap-3 rounded-xl border bg-background p-4" action="/panel">
+      <form className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)] p-4" action="/panel">
         <div className="grid gap-1.5"><Label htmlFor="desde">Desde</Label><Input id="desde" name="desde" type="date" defaultValue={rango.desdeTexto} className="w-40" /></div>
         <div className="grid gap-1.5"><Label htmlFor="hasta">Hasta</Label><Input id="hasta" name="hasta" type="date" defaultValue={rango.hastaTexto} className="w-40" /></div>
         <Button type="submit">Aplicar</Button>
@@ -68,7 +68,7 @@ export default async function PaginaPanel({ searchParams }: PageProps<"/panel">)
             const activo = a.desde === rango.desdeTexto && a.hasta === rango.hastaTexto;
             return (
               <Link key={a.texto} href={enlaceRango(a.desde, a.hasta)} aria-current={activo ? "true" : undefined}
-                className={cn("rounded-full border px-3 py-1 text-sm", activo ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted")}>
+                className={cn("rounded-full border px-3.5 py-1.5 text-sm font-medium", activo ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted")}>
                 {a.texto}
               </Link>
             );
@@ -77,7 +77,7 @@ export default async function PaginaPanel({ searchParams }: PageProps<"/panel">)
       </form>
 
       {r.total === 0 ? (
-        <p className="rounded-xl border bg-background p-8 text-center text-muted-foreground">No hay tickets en este periodo.</p>
+        <p className="rounded-2xl border border-dashed bg-card p-10 text-center text-muted-foreground">No hay tickets en este periodo.</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">

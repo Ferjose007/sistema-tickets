@@ -19,13 +19,13 @@ export function FormularioLogin() {
       )}
       <div className="grid gap-2">
         <Label htmlFor="email">Correo institucional</Label>
-        <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={estado.email} />
+        <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={estado.email} placeholder="Tu correo del colegio" className="h-11" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="password">Contraseña</Label>
-        <Input id="password" name="password" type="password" autoComplete="current-password" required />
+        <Input id="password" name="password" type="password" autoComplete="current-password" required className="h-11" />
       </div>
-      <Button type="submit" size="lg" disabled={enviando}>
+      <Button type="submit" size="lg" disabled={enviando} className="h-11">
         {enviando ? "Ingresando…" : "Iniciar sesión"}
       </Button>
     </form>

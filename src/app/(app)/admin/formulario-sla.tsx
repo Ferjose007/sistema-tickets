@@ -34,7 +34,7 @@ export function FormularioSla({ slas }: { slas: FilaSla[] }) {
 
   return (
     <form action={accion} className="grid gap-4">
-      <div className="overflow-x-auto rounded-xl border bg-background">
+      <div className="overflow-x-auto rounded-2xl border bg-card shadow-[0_1px_2px_rgb(15_23_42/0.04)]">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="bg-muted/60 text-left text-xs text-muted-foreground">
             <tr>

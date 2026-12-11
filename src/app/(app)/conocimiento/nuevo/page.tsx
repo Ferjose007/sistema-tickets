@@ -20,7 +20,7 @@ export default async function PaginaNuevo({ searchParams }: PageProps<"/conocimi
     <div className="grid max-w-3xl gap-6">
       <Link href="/conocimiento" className="text-sm text-muted-foreground hover:text-foreground">← Base de conocimiento</Link>
       <div>
-        <h1 className="text-2xl font-semibold">Nuevo artículo</h1>
+        <h1 className="text-2xl font-bold md:text-3xl">Nuevo artículo</h1>
         {ticket && <p className="text-muted-foreground">A partir de la solución del ticket {ticket.codigo}. Redáctalo para que un docente lo pueda seguir solo.</p>}
       </div>
       <FormularioArticulo

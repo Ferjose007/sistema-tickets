@@ -12,7 +12,7 @@ export default async function PaginaNuevoProblema({ searchParams }: PageProps<"/
   return (
     <div className="grid max-w-3xl gap-6">
       <Link href="/problemas" className="text-sm text-muted-foreground hover:text-foreground">← Problemas</Link>
-      <h1 className="text-2xl font-semibold">Nuevo problema</h1>
+      <h1 className="text-2xl font-bold md:text-3xl">Nuevo problema</h1>
       <FormularioNuevoProblema codigosIniciales={typeof tickets === "string" ? tickets.slice(0, 500) : ""} />
     </div>
   );

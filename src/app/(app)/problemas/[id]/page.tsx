@@ -26,7 +26,7 @@ export default async function PaginaProblema({ params, searchParams }: PageProps
       <Link href="/problemas" className="text-sm text-muted-foreground hover:text-foreground">← Problemas</Link>
       {creado && <Alert><AlertDescription>Problema creado. Vincula los incidentes relacionados y registra la causa raíz cuando la encuentres.</AlertDescription></Alert>}
       <div className="grid gap-2">
-        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold">{p.titulo}<InsigniaProblema estado={p.estado} /></h1>
+        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold md:text-3xl">{p.titulo}<InsigniaProblema estado={p.estado} /></h1>
         <p className="text-xs text-muted-foreground">Creado por {p.creadoPor.nombre} el {formatearFecha(p.creadoEn)}</p>
         <p className="max-w-3xl whitespace-pre-wrap">{p.descripcion}</p>
       </div>

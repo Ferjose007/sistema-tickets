@@ -1,6 +1,6 @@
 # Mesa de Servicio TI – Euroamerican College
 
-Sistema de gestión de tickets basado en ITIL 4 para que los docentes reporten incidentes y soliciten servicios de TI. El contexto completo está en `../CONTEXTO_PROYECTO_TICKETS.md`.
+Sistema de gestión de tickets basado en ITIL 4 para que los docentes reporten incidentes y soliciten servicios de TI. El contexto completo está en [`docs/CONTEXTO_PROYECTO_TICKETS.md`](docs/CONTEXTO_PROYECTO_TICKETS.md). Para instalarlo en otra computadora, sigue [`docs/INSTALACION.md`](docs/INSTALACION.md).
 
 ## Stack
 

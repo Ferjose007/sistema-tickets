@@ -9,6 +9,7 @@ import { ETIQUETA_ROL } from "@/lib/navegacion";
 import { formatearFechaHora, formatearTamano } from "@/lib/formato";
 import { InsigniaEstado, InsigniaPrioridad, Semaforo } from "@/components/insignias";
 import { Estrellas } from "@/components/estrellas";
+import { LineaEstados } from "@/components/linea-estados";
 import { puedeCalificar } from "@/lib/negocio/calificacion";
 import { FormularioCalificacion } from "./formulario-calificacion";
 import { resumenSla } from "@/lib/negocio/sla";
@@ -79,14 +80,20 @@ export default async function PaginaDetalleTicket({ params, searchParams }: Page
         </Alert>
       )}
 
-      <div className="grid gap-2">
-        <p className="font-mono text-sm text-muted-foreground">{t.codigo} · {t.tipo === "INCIDENTE" ? "Incidente" : "Solicitud"}</p>
-        <h1 className="text-2xl font-semibold">{t.titulo}</h1>
-        <div className="flex flex-wrap gap-2">
-          <InsigniaEstado estado={t.estado} />
-          <InsigniaPrioridad prioridad={t.prioridad} />
+      <section className="grid gap-5 rounded-3xl border bg-card p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_8px_24px_-12px_rgb(15_23_42/0.10)] md:p-6">
+        <div className="grid gap-2">
+          <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground">{t.codigo}</span>
+            {t.tipo === "INCIDENTE" ? "Incidente" : "Solicitud"} · {t.servicio?.nombre ?? t.categoria.nombre}
+          </p>
+          <h1 className="text-2xl font-bold md:text-3xl">{t.titulo}</h1>
+          <div className="flex flex-wrap gap-2">
+            <InsigniaEstado estado={t.estado} />
+            <InsigniaPrioridad prioridad={t.prioridad} />
+          </div>
         </div>
-      </div>
+        <LineaEstados estado={t.estado} />
+      </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_18rem]">
         <div className="grid content-start gap-6">

@@ -12,7 +12,7 @@ export default async function PaginaNuevoIncidente() {
   return (
     <div className="grid max-w-3xl gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Reportar incidente</h1>
+        <h1 className="text-2xl font-bold md:text-3xl">Reportar incidente</h1>
         <p className="text-muted-foreground">Algo dejó de funcionar. Para pedidos como instalar software o reservar el laboratorio, usa el catálogo de servicios.</p>
       </div>
       <FormularioIncidente categorias={categorias} />
