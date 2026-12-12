@@ -14,32 +14,18 @@ export default async function PaginaAdmin() {
   const slas = await db.sLA.findMany({ orderBy: { prioridad: "asc" } });
 
   return (
-    <div className="grid gap-6">
-      <div>
-        <h1 className="text-2xl font-bold md:text-3xl">Administración</h1>
-        <p className="text-muted-foreground">Configuración de la Mesa de Servicio TI.</p>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Acuerdos de nivel de servicio (SLA)</CardTitle>
-          <CardDescription>
-            Tiempos máximos por prioridad. El horario escolar es de lunes a viernes, de {hhmm(APERTURA)} a {hhmm(CIERRE)} (hora de Lima);
-            un día escolar equivale a {MINUTOS_DIA_ESCOLAR} minutos. Con «Solo horario escolar» desmarcado, el reloj corre en tiempo real
-            desde que empieza el horario escolar. Un ticket en espera no consume plazo.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <FormularioSla slas={slas.map(({ prioridad, minutosRespuesta, minutosSolucion, soloHorarioHabil }) => ({ prioridad, minutosRespuesta, minutosSolucion, soloHorarioHabil }))} />
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Usuarios, categorías y catálogo</CardTitle>
-          <CardDescription>Por ahora se cargan con el seed; su administración desde aquí queda para un próximo incremento.</CardDescription>
-        </CardHeader>
-      </Card>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Acuerdos de nivel de servicio (SLA)</CardTitle>
+        <CardDescription>
+          Tiempos máximos por prioridad. El horario escolar es de lunes a viernes, de {hhmm(APERTURA)} a {hhmm(CIERRE)} (hora de Lima);
+          un día escolar equivale a {MINUTOS_DIA_ESCOLAR} minutos. Con «Solo horario escolar» desmarcado, el reloj corre en tiempo real
+          desde que empieza el horario escolar. Un ticket en espera no consume plazo.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FormularioSla slas={slas.map(({ prioridad, minutosRespuesta, minutosSolucion, soloHorarioHabil }) => ({ prioridad, minutosRespuesta, minutosSolucion, soloHorarioHabil }))} />
+      </CardContent>
+    </Card>
   );
 }

@@ -67,6 +67,7 @@ src/
       indicadores.ts     Indicadores del panel (sección 11) y tendencia mensual
       problemas.ts       Reglas de problemas: causa raíz y vínculo de incidentes
       calificacion.ts    Quién puede calificar y cuándo
+      administracion.ts  Validación de usuarios, categorías y servicios; reglas de cambio de rol
       duracion.ts        Plazos de SLA en minutos, horas o días escolares
     tickets/             Validación (Zod), permisos y servicio de tickets
     almacenamiento.ts    Guardado de adjuntos (carpeta local; interfaz para pasar a la nube)
@@ -75,6 +76,7 @@ src/
     conocimiento.ts      Consultas de la base de conocimiento y sugerencias
     problemas.ts         Consultas y cambios de problemas
     panel.ts             Rango de fechas y datos del panel
+    administracion.ts    Consultas y cambios de usuarios, categorías y catálogo
     tareas-programadas.ts Cierre automático cada 15 minutos (se inicia en src/instrumentation.ts)
     navegacion.ts        Menú y permisos de ruta por rol
     sesion.ts            requerirUsuario(roles): control de acceso en el servidor
@@ -113,6 +115,7 @@ tests/unit/              Pruebas Vitest
 - **Calificación (HU-11)**: la tarjeta aparece solo al docente dueño de un ticket CERRADO sin calificar (también si se cerró solo). Se guarda con un `updateMany` que exige `calificacion: null`, así que dos envíos simultáneos no pueden calificar dos veces. El correo de cierre invita a calificar.
 - **Problemas (HU-12)**: el jefe de TI crea un problema, le vincula incidentes por código y registra la causa raíz; no puede marcarlo resuelto sin ella. Solo se vinculan incidentes (no solicitudes) y cada uno a un único problema. La lista muestra los abiertos por defecto y avisa qué categorías acumulan 3 o más incidentes sin problema en los últimos 30 días.
 - **Panel (HU-10)**: cuenta los tickets **creados** en el rango elegido (por defecto, los últimos 6 meses). % dentro del SLA, % en N1 y MTTR se calculan sobre los que ya se resolvieron; el MTTR descuenta el tiempo en espera y usa tiempo real, como indica la sección 11. Cada medida de la tendencia va en su propio gráfico (nunca dos ejes) y hay una vista en tabla.
+- **Administración**: el jefe de TI gestiona en Administración los SLA, los usuarios, las categorías y el catálogo de servicios. Las cuentas, categorías y servicios no se borran: se desactivan, para conservar el historial de los tickets. Una categoría o un servicio inactivo deja de ofrecerse en los formularios nuevos; los tickets que ya lo usan no cambian. La contraseña se escribe al crear el usuario (8 o más caracteres, con letras y números) y se puede reemplazar al editarlo; se guarda con bcrypt. Nadie puede desactivarse a sí mismo ni quitarse el rol de jefe, y siempre queda al menos un jefe de TI activo. Si un técnico se desactiva o su nuevo rol ya no atiende el nivel de alguno de sus tickets abiertos, esos tickets vuelven a la cola sin técnico y el historial lo registra.
 - **Rendimiento**: con 5 030 tickets, la consulta de la bandeja tarda unos 13 ms (meta: menos de 2 s).
 
 ## Avance por sprint
@@ -123,3 +126,4 @@ tests/unit/              Pruebas Vitest
 - [x] **Sprint 3**: HU-05 (catálogo de servicios en tarjetas y solicitudes), HU-06 (avisos por correo y en el sistema)
 - [x] **Sprint 4**: HU-08 (SLA con semáforo, alertas, pausa y edición), HU-09 (base de conocimiento con buscador y sugerencias), cierre automático
 - [x] **Sprint 5**: HU-10 (panel de indicadores con filtro de fechas), HU-11 (calificación 1–5), HU-12 (problemas y causa raíz)
+- [x] **Administración** (sección 3): usuarios, categorías y catálogo de servicios desde la interfaz del jefe de TI
